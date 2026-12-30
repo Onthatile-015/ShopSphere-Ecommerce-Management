@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ShopSphere.Application.DTOs;
 using ShopSphere.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ShopSphere.Api.Controllers
 {
@@ -24,6 +25,8 @@ namespace ShopSphere.Api.Controllers
             return product is null ? NotFound() : Ok(product);
         }
 
+
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<ProductDtos>> Create(SaveProductDto dto)
         {
@@ -38,6 +41,8 @@ namespace ShopSphere.Api.Controllers
             }
         }
 
+
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, SaveProductDto dto)
         {
@@ -51,6 +56,7 @@ namespace ShopSphere.Api.Controllers
             }
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id) =>
             await _service.DeleteAsync(id) ? NoContent() : NotFound();

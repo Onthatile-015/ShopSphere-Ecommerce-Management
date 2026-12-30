@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ShopSphere.Application.DTOs;
 using ShopSphere.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ShopSphere.Api.Controllers
 {
