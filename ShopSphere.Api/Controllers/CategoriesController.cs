@@ -26,6 +26,7 @@ namespace ShopSphere.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<CategoryDtos>> Create(SaveCategoryDto dto)
         {
             var created = await _service.CreateAsync(dto);
@@ -37,6 +38,7 @@ namespace ShopSphere.Api.Controllers
             await _service.UpdateAsync(id, dto) ? NoContent() : NotFound();
 
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             try

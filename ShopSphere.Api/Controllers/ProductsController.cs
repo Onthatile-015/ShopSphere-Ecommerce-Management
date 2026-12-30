@@ -26,8 +26,9 @@ namespace ShopSphere.Api.Controllers
         }
 
 
-        [Authorize(Roles = "Admin")]
+        
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductDtos>> Create(SaveProductDto dto)
         {
             try
@@ -42,8 +43,9 @@ namespace ShopSphere.Api.Controllers
         }
 
 
-        [Authorize(Roles = "Admin")]
+        
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, SaveProductDto dto)
         {
             try
@@ -56,8 +58,9 @@ namespace ShopSphere.Api.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id) =>
             await _service.DeleteAsync(id) ? NoContent() : NotFound();
 
