@@ -17,21 +17,14 @@ namespace ShopSphere.Api.Controllers
 
         private int CurrentUserId => int.Parse(User.FindFirst("sub")!.Value);
 
-        [HttpPost]
-        public async Task<ActionResult<OrderDto>> Place(PlaceOrderDto dto)
-        {
-            try
-            {
-                var order = await _service.PlaceOrderAsync(CurrentUserId, dto);
-                return CreatedAtAction(nameof(GetById), new { id = order.Id }, order);
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
+		[HttpPost]
+		public async Task<ActionResult<OrderDto>> Place(PlaceOrderDto dto)
+		{
+			var order = await _service.PlaceOrderAsync(CurrentUserId, dto);
+			return CreatedAtAction(nameof(GetById), new { id = order.Id }, order);
+		}
 
-        [HttpGet("my")]
+		[HttpGet("my")]
         public async Task<ActionResult<List<OrderDto>>> GetMine() =>
             Ok(await _service.GetMyOrdersAsync(CurrentUserId));
 
@@ -47,20 +40,11 @@ namespace ShopSphere.Api.Controllers
         public async Task<ActionResult<List<OrderDto>>> GetAll([FromQuery] OrderStatus? status) =>
             Ok(await _service.GetAllAsync(status));
 
-        [HttpPut("{id:int}/status")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> UpdateStatus(int id, UpdateOrderStatusDto dto)
-        {
-            try
-            {
-                return await _service.UpdateStatusAsync(id, dto.Status) ? NoContent() : NotFound();
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
+		[HttpPut("{id:int}/status")]
+		[Authorize(Roles = "Admin")]
+		public async Task<IActionResult> UpdateStatus(int id, UpdateOrderStatusDto dto) =>
+	await _service.UpdateStatusAsync(id, dto.Status) ? NoContent() : NotFound();
 
 
-    }
+	}
 }

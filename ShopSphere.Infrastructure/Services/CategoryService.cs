@@ -6,6 +6,7 @@ using ShopSphere.Application.DTOs;
 using ShopSphere.Application.Interfaces;
 using ShopSphere.Domain.Entities;
 using ShopSphere.Infrastructure.Data;
+using ShopSphere.Application.Exceptions;
 
 namespace ShopSphere.Infrastructure.Services
 {
@@ -52,7 +53,7 @@ namespace ShopSphere.Infrastructure.Services
             if (category is null) return false;
 
             if (await _db.Products.AnyAsync(p => p.CategoryId == id))
-                throw new InvalidOperationException("Cannot delete a category that still has products.");
+                throw new BusinessRuleException("Cannot delete a category that still has products.");
 
             _db.Categories.Remove(category);
             await _db.SaveChangesAsync();

@@ -13,20 +13,11 @@ namespace ShopSphere.Api.Controllers
 
         public AuthController(IAuthService service) => _service = service;
 
-        [HttpPost("register")]
-        public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto dto)
-        {
-            try
-            {
-                return StatusCode(201, await _service.RegisterAsync(dto));
-            }
-            catch (InvalidOperationException ex)
-            {
-                return Conflict(new { message = ex.Message });
-            }
-        }
+		[HttpPost("register")]
+		public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto dto) =>
+	StatusCode(201, await _service.RegisterAsync(dto));
 
-        [HttpPost("login")]
+		[HttpPost("login")]
         public async Task<ActionResult<AuthResponseDto>> Login(LoginDto dto)
         {
             var result = await _service.LoginAsync(dto);

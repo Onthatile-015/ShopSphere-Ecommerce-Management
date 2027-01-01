@@ -10,6 +10,7 @@ using ShopSphere.Domain.Entities;
 using ShopSphere.Domain.Enums;
 using ShopSphere.Api.Transformers;
 using System.Text.Json.Serialization;
+using ShopSphere.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,9 +53,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

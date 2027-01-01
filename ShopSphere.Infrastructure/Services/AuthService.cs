@@ -11,6 +11,7 @@ using ShopSphere.Application.Settings;
 using ShopSphere.Domain.Entities;
 using ShopSphere.Domain.Enums;
 using ShopSphere.Infrastructure.Data;
+using ShopSphere.Application.Exceptions;
 
 namespace ShopSphere.Infrastructure.Services
 {
@@ -30,7 +31,7 @@ namespace ShopSphere.Infrastructure.Services
             var email = dto.Email.Trim().ToLowerInvariant();
 
             if (await _db.Users.AnyAsync(u => u.Email == email))
-                throw new InvalidOperationException("Email is already registered.");
+                throw new BusinessRuleException("Email is already registered.");
 
             var user = new User
             {

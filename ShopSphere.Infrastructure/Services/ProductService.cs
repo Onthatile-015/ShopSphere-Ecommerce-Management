@@ -7,6 +7,7 @@ using ShopSphere.Application.DTOs;
 using ShopSphere.Application.Interfaces;
 using ShopSphere.Domain.Entities;
 using ShopSphere.Infrastructure.Data;
+using ShopSphere.Application.Exceptions;
 
 namespace ShopSphere.Infrastructure.Services
 {
@@ -139,7 +140,7 @@ namespace ShopSphere.Infrastructure.Services
         private async Task EnsureCategoryExists(int categoryId)
         {
             if (!await _db.Categories.AnyAsync(c => c.Id == categoryId))
-                throw new InvalidOperationException("Category does not exist.");
+                throw new BusinessRuleException("Category does not exist.");
         }
     }
 }

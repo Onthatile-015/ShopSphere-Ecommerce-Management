@@ -26,40 +26,22 @@ namespace ShopSphere.Api.Controllers
         }
 
 
-        
-        [HttpPost]
-        [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<ProductDtos>> Create(SaveProductDto dto)
-        {
-            try
-            {
-                var created = await _service.CreateAsync(dto);
-                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
+
+		[HttpPost]
+		[Authorize(Roles = "Admin")]
+		public async Task<ActionResult<ProductDtos>> Create(SaveProductDto dto)
+		{
+			var created = await _service.CreateAsync(dto);
+			return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+		}
+
+		[HttpPut("{id:int}")]
+		[Authorize(Roles = "Admin")]
+		public async Task<IActionResult> Update(int id, SaveProductDto dto) =>
+			await _service.UpdateAsync(id, dto) ? NoContent() : NotFound();
 
 
-        
-        [HttpPut("{id:int}")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Update(int id, SaveProductDto dto)
-        {
-            try
-            {
-                return await _service.UpdateAsync(id, dto) ? NoContent() : NotFound();
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
-
-        
-        [HttpDelete("{id:int}")]
+		[HttpDelete("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id) =>
             await _service.DeleteAsync(id) ? NoContent() : NotFound();

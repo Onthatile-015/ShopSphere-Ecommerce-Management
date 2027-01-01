@@ -7,6 +7,7 @@ using ShopSphere.Application.Interfaces;
 using ShopSphere.Domain.Entities;
 using ShopSphere.Domain.Enums;
 using ShopSphere.Infrastructure.Data;
+using ShopSphere.Application.Exceptions;
 
 namespace ShopSphere.Infrastructure.Services
 {
@@ -24,7 +25,7 @@ namespace ShopSphere.Infrastructure.Services
                 m.Equals(dto.Method.Trim(), StringComparison.OrdinalIgnoreCase));
 
             if (method is null)
-                throw new InvalidOperationException(
+                throw new BusinessRuleException(
                     $"Invalid payment method. Use one of: {string.Join(", ", AllowedMethods)}.");
 
             var order = await _db.Orders
@@ -32,13 +33,13 @@ namespace ShopSphere.Infrastructure.Services
                 .FirstOrDefaultAsync(o => o.Id == dto.OrderId && o.UserId == userId);
 
             if (order is null)
-                throw new InvalidOperationException("Order not found.");
+                throw new BusinessRuleException("Order not found.");
 
             if (order.Status != OrderStatus.Pending)
-                throw new InvalidOperationException($"Only pending orders can be paid. This order is {order.Status}.");
+                throw new BusinessRuleException($"Only pending orders can be paid. This order is {order.Status}.");
 
             if (order.Payment is not null)
-                throw new InvalidOperationException("This order has already been paid.");
+                throw new BusinessRuleException("This order has already been paid.");
 
             var payment = new Payment
             {

@@ -8,6 +8,7 @@ using ShopSphere.Application.Interfaces;
 using ShopSphere.Domain.Entities;
 using ShopSphere.Domain.Enums;
 using ShopSphere.Infrastructure.Data;
+using ShopSphere.Application.Exceptions;
 
 namespace ShopSphere.Infrastructure.Services
 {
@@ -57,7 +58,7 @@ namespace ShopSphere.Infrastructure.Services
                 .ToListAsync();
 
             if (products.Count != ids.Count)
-                throw new InvalidOperationException("One or more products are unavailable.");
+                throw new BusinessRuleException("One or more products are unavailable.");
 
             await using var tx = await _db.Database.BeginTransactionAsync();
 
@@ -72,7 +73,7 @@ namespace ShopSphere.Infrastructure.Services
                 var product = products.First(p => p.Id == r.ProductId);
 
                 if (product.StockQuantity < r.Quantity)
-                    throw new InvalidOperationException(
+                    throw new BusinessRuleException(
                         $"Not enough stock for '{product.Name}'. Available: {product.StockQuantity}.");
 
                 product.StockQuantity -= r.Quantity;
@@ -139,7 +140,7 @@ namespace ShopSphere.Infrastructure.Services
             if (order is null) return false;
 
             if (!AllowedTransitions[order.Status].Contains(newStatus))
-                throw new InvalidOperationException(
+                throw new BusinessRuleException(
                     $"Cannot change an order from {order.Status} to {newStatus}.");
 
             if (newStatus == OrderStatus.Cancelled)
